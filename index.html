@@ -64,6 +64,8 @@
   .bouton svg{width:22px;height:22px}
   .infos-version{margin-top:16px;font-size:16px;color:var(--pale);min-height:24px}
   .infos-version b{color:var(--or);font-weight:600}
+  .infos-launcher{margin-top:6px;font-size:16px;color:var(--pale)}
+  .infos-launcher a{color:var(--or)}
   .actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 
   /* ---------- SECTIONS ---------- */
@@ -174,9 +176,9 @@
     <h1>Loup-Garou</h1>
     <p class="accroche">Héberge la partie sur ton PC, invite tes amis et démasque les loups avant qu'ils ne dévorent tout le village.</p>
     <div class="actions">
-      <a class="bouton principal lien-telechargement" href="#" data-fallback>
+      <a class="bouton principal lien-launcher" href="#">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>
-        Télécharger pour Windows
+        Télécharger le launcher
       </a>
       <a class="bouton secondaire lien-github" href="#">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
@@ -184,6 +186,7 @@
       </a>
     </div>
     <div class="infos-version" id="infos-version">Gratuit · Windows · Multijoueur en réseau</div>
+    <div class="infos-launcher">Le launcher installe le jeu et le met à jour tout seul. <a class="lien-telechargement" href="#">Ou télécharger le jeu seul (.zip)</a></div>
   </div>
 </header>
 
@@ -263,7 +266,7 @@
       <svg class="ornement" viewBox="0 0 140 12"><path d="M0 6h56M84 6h56" stroke="#e8b04a"/><path d="M70 0l6 6-6 6-6-6z" fill="#e8b04a"/></svg>
     </div>
     <div class="etapes">
-      <div class="etape apparait"><h3>Télécharge</h3><p>Récupère le .zip, décompresse-le et lance <code>Loup-Garou_en_ligne.exe</code> (garde le fichier <code>.pck</code> à côté).</p></div>
+      <div class="etape apparait"><h3>Installe</h3><p>Lance <code>LoupGarou-Launcher.exe</code> : il télécharge le jeu, puis le met à jour tout seul à chaque nouvelle version. Clique sur JOUER.</p></div>
       <div class="etape apparait"><h3>Héberge</h3><p>Un joueur clique sur « Héberger ». Son IP s'affiche dans le salon.</p></div>
       <div class="etape apparait"><h3>Rejoins</h3><p>Les autres entrent cette IP (port <code>7777</code>), choisissent leur personnage et cliquent sur « Rejoindre ».</p></div>
       <div class="etape apparait"><h3>Joue</h3><p>L'hôte règle les rôles et lance la partie. Dès 3 joueurs, mais c'est meilleur à 6 ou plus.</p></div>
@@ -288,6 +291,8 @@
         <p>Oui. Le plus simple : installez tous Radmin VPN ou ZeroTier, rejoignez le même réseau, puis utilisez l'IP donnée par ce logiciel. Sinon, l'hôte peut ouvrir le port 7777 en UDP sur sa box et donner son IP publique.</p></details>
       <details><summary>Windows affiche « Windows a protégé votre ordinateur »</summary>
         <p>C'est normal pour un petit jeu indépendant sans signature payante. Clique sur « Informations complémentaires », puis sur « Exécuter quand même ».</p></details>
+      <details><summary>Comment mettre le jeu à jour ?</summary>
+        <p>Tu n'as rien à faire : à chaque ouverture, le launcher regarde s'il existe une nouvelle version, la télécharge et l'installe. Les nouveautés s'affichent dans le launcher. Le jeu est installé dans le dossier <code>%APPDATA%\LoupGarou\jeu</code>.</p></details>
       <details><summary>Combien de joueurs faut-il ?</summary>
         <p>Il en faut au moins 3, et jusqu'à 18. L'idéal est entre 6 et 12, avec 1 loup pour 4 ou 5 joueurs.</p></details>
       <details><summary>Le jeu est-il gratuit ?</summary>
@@ -299,9 +304,9 @@
 <div class="final">
   <h2>La nuit tombe…</h2>
   <p>Réunis le village et découvre qui se cache sous la fourrure.</p>
-  <a class="bouton principal lien-telechargement" href="#">
+  <a class="bouton principal lien-launcher" href="#">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>
-    Télécharger le jeu
+    Télécharger le launcher
   </a>
 </div>
 
@@ -312,11 +317,14 @@
   const COMPTE = "arthor20146";
   const DEPOT  = "loup-garou";
   const FICHIER = "LoupGarou-Windows.zip";   // nom du fichier joint à ta release GitHub
+  // Le launcher est dans une release à part, avec le tag "launcher" (cochée "pre-release")
+  const LAUNCHER = "LoupGarou-Launcher.exe";
 
   const urlDepot = `https://github.com/${COMPTE}/${DEPOT}`;
   const urlDirect = `${urlDepot}/releases/latest/download/${FICHIER}`;
   document.querySelectorAll(".lien-github").forEach(a => a.href = urlDepot);
   document.querySelectorAll(".lien-telechargement").forEach(a => a.href = urlDirect);
+  document.querySelectorAll(".lien-launcher").forEach(a => a.href = `${urlDepot}/releases/download/launcher/${LAUNCHER}`);
 
   // Lit la dernière version publiée pour afficher son numéro, sa taille et sa date
   fetch(`https://api.github.com/repos/${COMPTE}/${DEPOT}/releases/latest`)
@@ -329,7 +337,7 @@
       const mo = (fichier.size / 1048576).toFixed(0);
       const date = new Date(rel.published_at).toLocaleDateString("fr-FR", {day:"numeric", month:"long", year:"numeric"});
       document.getElementById("infos-version").innerHTML =
-        `Version <b>${rel.tag_name}</b> · ${mo} Mo · publiée le ${date}`;
+        `Jeu en version <b>${rel.tag_name}</b> · publiée le ${date}`;
     })
     .catch(() => {});
 
